@@ -14,12 +14,12 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>אוצר מלכוב | ליווי כושר ותזונה אונליין</title>
-<meta name="description" content="ליווי אישי אונליין בכושר ותזונה עם אוצר מלכוב. תוכנית אימונים, תפריט גמיש וצ'ק־אין שבועי. 350 ₪ לחודש, 5 מקומות במחזור הראשון. מתחילים בשיחת היכרות חינם.">
+<meta name="description" content="נמאס להתחיל כל פעם מחדש? אני אוצר, הייתי שמן ועברתי תהליך של שנה. ליווי אישי צמוד בכושר ובתזונה, אונליין, 350 ₪ לחודש. מתחילים בשיחת היכרות חינם.">
 <meta name="theme-color" content="#101312">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="אוצר מלכוב | ליווי כושר ותזונה אונליין">
-<meta property="og:description" content="עברתי את השינוי בעצמי, ועכשיו אני מלווה אחרים. 350 ₪ לחודש, 5 מקומות במחזור הראשון. שיחת היכרות של 20 דקות, חינם.">
+<meta property="og:description" content="הייתי שמן, ואני יודע איך זה מרגיש. ליווי אישי צמוד בכושר ובתזונה, 350 ₪ לחודש. מתחילים בשיחת היכרות של 20 דקות, חינם.">
 <!-- אחרי ההעלאה לאוויר: להחליף לכתובת מלאה (https://...), אחרת התמונה לא תופיע בשיתוף בווטסאפ -->
 <meta property="og:image" content="assets/before-beach.jpg">
 <meta property="og:image:alt" content="אוצר מלכוב בחוף, לפני השינוי">
@@ -37,7 +37,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.7 "Heebo","Assistant","Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
-img,video{display:block;max-width:100%}
+img{display:block;max-width:100%}
 a{color:inherit}
 h1,h2,h3{line-height:1.15;font-weight:800;text-wrap:balance}
 h1{font-size:clamp(2.45rem,10.5vw,4.5rem);line-height:1.04;font-weight:900}
@@ -86,16 +86,19 @@ section{padding-block:clamp(60px,11vw,112px)}
 .shot.is-after figcaption{background:var(--accent);color:var(--on-accent)}
 
 /* story */
-.story{display:grid;gap:40px}
-.story-text p{margin-top:18px;max-width:36em}
+.story{display:grid;gap:24px}
+.story-photo{width:100%;max-width:420px;aspect-ratio:4/5}
+.shot .fill{inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%}
+.story-text p+p{margin-top:18px}
+.story-text p{max-width:36em}
 .story-text .big{font-size:1.28rem;line-height:1.55;font-weight:600}
-.creds{margin-top:28px;border-top:1px solid var(--paper-line)}
+.creds{border-top:1px solid var(--paper-line)}
 .creds li{padding:14px 0;border-bottom:1px solid var(--paper-line)}
-.videos-head{margin-top:56px}
-.videos{display:flex;gap:12px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
-.videos li{flex:0 0 min(70%,300px);scroll-snap-align:start}
-.videos video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#0b0d0c;border-radius:var(--r)}
-.vfail{display:grid;place-items:center;aspect-ratio:9/16;padding:22px;text-align:center;border-radius:var(--r);background:#dfdace;color:var(--ink)}
+.gallery-head{margin-top:56px}
+.gallery{display:flex;gap:12px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gallery li{flex:0 0 min(70%,300px);scroll-snap-align:start}
+/* חיתוך לחלק העליון ב־CSS בלבד, קבצי המקור לא שונו */
+.gallery img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:var(--r)}
 
 /* fit */
 .fit{display:grid;gap:36px;margin-top:36px}
@@ -166,12 +169,16 @@ footer p+p{margin-top:6px}
   .steps li{padding:62px 0 0}
   .steps li:not(:last-child)::before{right:56px;left:-20px;top:21px;bottom:auto;width:auto;height:2px}
   .price-grid{grid-template-columns:auto 1fr;gap:64px;align-items:center}
-  .videos li{flex:1 1 0;max-width:300px}
+  .gallery li{flex:1 1 0;max-width:300px}
 }
 @media (min-width:900px){
   .hero{padding-block:36px 96px}
   .hero-grid{grid-template-columns:1.08fr 1fr;gap:56px;align-items:center}
-  .story{grid-template-columns:1.2fr .8fr;gap:72px;align-items:end}
+  .story{grid-template-columns:1.2fr .8fr;grid-template-rows:auto 1fr auto;gap:24px 72px;align-items:start}
+  .story h2{grid-area:1/1}
+  .story-photo{grid-area:1/2/3/3}
+  .story-text{grid-area:2/1/4/2}
+  .creds{grid-area:3/2}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -190,7 +197,7 @@ footer p+p{margin-top:6px}
 
 <header class="wrap top">
   <span class="brand">אוצר מלכוב</span>
-  <a href="#price">מחיר ומקומות</a>
+  <a href="#price">כמה זה עולה</a>
 </header>
 
 <main id="main">
@@ -198,13 +205,13 @@ footer p+p{margin-top:6px}
 <div class="hero wrap">
   <div class="hero-grid">
     <div>
-      <h1>עברתי את השינוי בעצמי. <em>עכשיו אני מלווה אחרים.</em></h1>
-      <p class="lead">אני אוצר, ואני מציע ליווי אישי אונליין בכושר ובתזונה, שבנוי סביב שגרה עמוסה ומתעדכן לפי הנתונים שלך.</p>
+      <h1>הייתי שמן. <em>אני יודע איך זה מרגיש.</em></h1>
+      <p class="lead">החולצה שנשארת עליך גם בים. הדיאטה שמתחילה ביום ראשון ונגמרת באמצע השבוע. התחושה שכולם מתקדמים ורק אצלך זה תקוע. אני אוצר, ואני מציע ליווי אישי צמוד בכושר ובתזונה, כדי שהפעם לא יהיה צריך לעבור את זה לבד.</p>
       <a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>לשיחת היכרות חינם</a>
-      <p class="note">20 דקות, בלי התחייבות.</p>
+      <p class="note">20 דקות, בגובה העיניים, בלי התחייבות.</p>
       <dl class="facts">
         <div><dt>מחיר</dt><dd>350 ₪ לחודש</dd></div>
-        <div><dt>מחזור ראשון</dt><dd>5 מקומות</dd></div>
+        <div><dt>ליווי</dt><dd>אישי צמוד</dd></div>
         <div><dt>איפה</dt><dd>אונליין</dd></div>
       </dl>
     </div>
@@ -224,47 +231,55 @@ footer p+p{margin-top:6px}
 <section class="paper" id="story">
   <div class="wrap">
     <div class="story">
+      <h2>הסיפור שלי</h2>
+      <figure class="shot story-photo">
+        <img class="fill" src="assets/before-mirror-crop.jpg" width="440" height="870" alt="אוצר מצטלם מול מראה, עטוף במגבת, לפני השינוי">
+        <figcaption>לפני</figcaption>
+      </figure>
       <div class="story-text">
-        <h2>הסיפור שלי</h2>
-        <p class="big">שני הצילומים למעלה הם שלי. הייתי בעודף משקל, והיום אימונים ותזונה הם חלק קבוע מהחיים שלי.</p>
-        <p>מה שעובד בשבילי הוא להבין את המנגנון ולעקוב אחרי המספרים: קלוריות, חלבון, פחמימות ושומנים. כשיש נתונים, אפשר לראות מה קורה ולהחליט מה לשנות.</p>
-        <p>הליווי מבוסס על מערכת שעברתי בעצמי כמתאמן, כך שאני מכיר אותה מהצד שלך.</p>
+        <p class="big">הייתי שמן. היה לי דימוי גוף נמוך, וזה לא נשאר רק במראה. זה הולך איתך לכל מקום.</p>
+        <p>אם יצא לך לקנות מידה גדולה יותר כדי שלא יראו, להתחמק מתמונות או לחפש תירוץ לא להוריד חולצה בים, לא צריך להסביר לי. אני לא אשפוט אותך על זה.</p>
+        <p>לי זה לקח שנה. שנה שלמה, בלי קיצורי דרך. אצלך זה יכול לקחת פחות או יותר, ולכן אני לא אבטיח לך גוף חדש עד הקיץ.</p>
+        <p>הייתי גם שמן וגם רזה, ואני מכיר את שני הצדדים. אני זוכר איך זה מרגיש כשהכול עוד לפניך, ואני יודע מה עזר לי להגיע לצד השני.</p>
+        <p>מה שעשה לי סדר היה להבין מה אני אוכל, איך אני מתאמן ומה באמת משפיע. כשמבינים מה קורה, שבוע פחות טוב הוא כבר לא סיבה לוותר על הכול. מתקנים וממשיכים.</p>
+        <p>עברתי ליווי כזה בעצמי, כמתאמן. אני יודע איך הוא מרגיש מהצד שלך.</p>
       </div>
       <ul class="creds">
         <li>משלים הכשרת מדריך כושר במכון וינגייט</li>
         <li>ניסיון באימון פאדל</li>
-        <li>עוקב בעצמי אחרי קלוריות ומאקרו</li>
+        <li>עד היום עוקב בעצמי אחרי מה שאני אוכל</li>
       </ul>
     </div>
-    <h3 class="videos-head">ככה זה נראה היום, בווידאו</h3>
-    <ul class="videos" tabindex="0" aria-label="סרטונים של אוצר אחרי השינוי">
-      <li><video controls muted playsinline preload="metadata" src="assets/after-video-1.mp4#t=0.1" aria-label="סרטון ראשון של אוצר אחרי השינוי"></video></li>
-      <li><video controls muted playsinline preload="metadata" src="assets/after-video-2.mp4#t=0.1" aria-label="סרטון שני של אוצר אחרי השינוי"></video></li>
-      <li><video controls muted playsinline preload="metadata" src="assets/after-video-3.mp4#t=0.1" aria-label="סרטון שלישי של אוצר אחרי השינוי"></video></li>
+    <h3 class="gallery-head">ככה אני נראה היום</h3>
+    <ul class="gallery" tabindex="0" aria-label="תמונות של אוצר אחרי השינוי">
+      <li><img src="assets/after-frame-1.jpg" width="720" height="1280" loading="lazy" alt="אוצר אחרי השינוי, מבט מהצד"></li>
+      <li><img src="assets/after-frame-2.jpg" width="720" height="1280" loading="lazy" alt="אוצר אחרי השינוי, מבט מהגב"></li>
+      <li><img src="assets/after-frame-3.jpg" width="720" height="1280" loading="lazy" alt="אוצר אחרי השינוי, מבט מלפנים"></li>
+      <li><img src="assets/after-hat.jpg" width="341" height="671" loading="lazy" alt="אוצר אחרי השינוי, מצטלם עם כובע בחדר כושר"></li>
     </ul>
   </div>
 </section>
 
 <section id="fit">
   <div class="wrap">
-    <h2>למי זה מתאים, ולמי פחות</h2>
+    <h2>אם זה נשמע לך מוכר, כדאי שנדבר</h2>
     <div class="fit">
       <div>
-        <h3>מתאים לך אם</h3>
+        <h3>זה בשבילך אם</h3>
         <ul>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>המטרה שלך היא לרדת במשקל, להתחזק, או גם וגם.</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>יש לך שגרה עמוסה, בצבא או בלימודים, וצריך תוכנית שמתחשבת בה.</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>חשוב לך להבין למה עושים כל דבר, ולא רק לקבל הוראות.</span></li>
-          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>מקובל עליך לתעד אימונים, משקל ואוכל, ולדווח בכנות פעם בשבוע.</span></li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>כבר התחלת והפסקת דיאטות יותר פעמים ממה שבא לך לספור.</span></li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>הצבא או הלימודים בולעים לך את השבוע, וכל תוכנית שניסית נכתבה למישהו עם הרבה יותר זמן.</span></li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>נמאס לך לחשוב על איך הגוף שלך נראה בכל פעם שיוצאים לים, מצטלמים או בוחרים מה ללבוש.</span></li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>חשוב לך שיהיה מישהו ששואל מה קורה, ושאפשר להגיד לו את האמת גם אחרי שבוע גרוע.</span></li>
         </ul>
       </div>
       <div class="no">
-        <h3>פחות מתאים אם</h3>
+        <h3>זה פחות בשבילך אם</h3>
         <ul>
           <li><svg aria-hidden="true"><use href="#x"/></svg><span>חשובה לך הבטחה לתוצאה עד תאריך מסוים. אני לא נותן כזאת.</span></li>
-          <li><svg aria-hidden="true"><use href="#x"/></svg><span>בא לך קובץ תוכנית בלבד, בלי מעקב ובלי צ'ק־אין.</span></li>
+          <li><svg aria-hidden="true"><use href="#x"/></svg><span>בא לך רק לקבל קובץ ולהסתדר לבד. כאן מדברים, מתעדים ומעדכנים כל שבוע.</span></li>
           <li><svg aria-hidden="true"><use href="#x"/></svg><span>נוח לך יותר עם מאמן שעומד לידך בכל אימון.</span></li>
-          <li><svg aria-hidden="true"><use href="#x"/></svg><span>יש לך פציעה או מצב רפואי שדורשים טיפול. במקרה כזה מתחילים אצל רופא.</span></li>
+          <li><svg aria-hidden="true"><use href="#x"/></svg><span>יש לך פציעה או מצב רפואי שדורשים טיפול. במקרה כזה מתחילים אצל רופא, ואחר כך מדברים.</span></li>
         </ul>
       </div>
     </div>
@@ -273,36 +288,36 @@ footer p+p{margin-top:6px}
 
 <section class="paper" id="includes">
   <div class="wrap">
-    <h2>מה מקבלים</h2>
-    <p class="lead">שבעה חלקים שעובדים יחד: מתכננים, מודדים ומתאימים.</p>
+    <h2>מה הליווי כולל</h2>
+    <p class="lead">יודעים מה לעשות, ויש עם מי לדבר כשנתקעים. ככה זה נראה ביום־יום.</p>
     <ul class="inc">
       <li>
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.500h6v3H9zM9 11h6M9 15h4"/></svg></span>
-        <div><h3>שאלון פתיחה ותיאום ציפיות</h3><p>מטרות, רקע, מגבלות ותמונות מצב נוכחי. במידת הצורך, גם מבדק תנועתי.</p></div>
+        <div><h3>מתחילים מהסיפור שלך</h3><p>ממלאים שאלון פתיחה, מספרים מה כבר ניסית ואיפה זה נפל, ומתאמים ציפיות בכנות. מצלמים גם תמונות מצב, כדי שיהיה לך למה להשוות בימים שבהם נדמה ששום דבר לא זז.</p></div>
       </li>
       <li>
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6v12M17 6v12M3.500 9v6M20.500 9v6M7 12h10"/></svg></span>
-        <div><h3>בלוק אימונים אישי של 12 שבועות</h3><p>חלוקה שבועית לפי הזמן והציוד שלך. לכל תרגיל יש סטים, טווח חזרות, רמת מאמץ, זמן מנוחה, סרטון הדגמה ודגשי ביצוע.</p></div>
+        <div><h3>נכנסים לאימון ויודעים בדיוק מה עושים</h3><p>תוכנית אימונים אישית ל־12 שבועות, לפי הזמן והציוד שלך. לכל תרגיל כתוב כמה סטים וחזרות, כמה להתאמץ וכמה לנוח, ויש סרטון הדגמה. בלי להסתובב בין המכשירים ולנחש.</p></div>
       </li>
       <li>
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15l4-4 3 2 5-6"/></svg></span>
-        <div><h3>מעקב התקדמות באימונים</h3><p>רישום משקל וחזרות בכל אימון, ומעקב אחרי ההתקדמות לאורך הבלוק.</p></div>
+        <div><h3>יש לך מה לראות גם כשהמראה עוד שותקת</h3><p>בכל אימון רושמים משקל וחזרות. ככה יודעים מה עשית בפעם הקודמת, מה לנסות היום ואיפה צריך לשנות משהו.</p></div>
       </li>
       <li>
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a2.500 2.500 0 0 0 5 0V3M8.500 3v18M17 21v-7M17 14c-2 0-3-2-3-5.500S15.500 3 17 3z"/></svg></span>
-        <div><h3>תפריט תזונה גמיש</h3><p>ארוחות ממנות חלבון, פחמימה ושומן עם אפשרויות בחירה. יעדי קלוריות ומאקרו, עם הבדל בין יום אימון ליום מנוחה.</p></div>
+        <div><h3>תפריט גמיש, עם אוכל שבחרת</h3><p>התפריט בנוי ממנות של חלבון, פחמימה ושומן, ובכל ארוחה יש לך ממה לבחור. יעדי הקלוריות והמאקרו כבר מחושבים בשבילך, ליום אימון וליום מנוחה, אז לא צריך לנחש כמה לאכול.</p></div>
       </li>
       <li>
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.800"/><path d="m13 9-3 5 4 2v5M10 14l-3 6M13 9l-4 .5L7 13M13 9l2.500 3H19"/></svg></span>
-        <div><h3>יעדי פעילות יומית</h3><p>יעד צעדים יומי, ואירובי עם זמן ועצימות מוגדרים.</p></div>
+        <div><h3>יודעים מתי עשית מספיק להיום</h3><p>יעד צעדים יומי ואירובי מוגדר, עם זמן ועצימות. משהו ברור שאפשר להכניס לשגרה, בלי ההרגשה שתמיד צריך לעשות עוד.</p></div>
       </li>
       <li>
         <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="16" rx="2"/><path d="M3.500 10h17M8 2.500V6M16 2.500V6M9 15.500l2 2 4-4"/></svg></span>
-        <div><h3>צ'ק־אין שבועי מקיף</h3><p>משקל וממוצע שבועי, תזונה, רעב וחשקים, עיכול, פעילות, ביצועים, מוטיבציה, שינה והתאוששות. מוסיפים תמונות התקדמות, ניצחונות מהשבוע ופוקוס לשבוע הבא.</p></div>
+        <div><h3>פעם בשבוע עוצרים ומסתכלים על הכול</h3><p>בצ'ק־אין השבועי עוברים על ממוצע המשקל, התזונה, הרעב והחשקים, העיכול, השינה וההתאוששות, ועל תמונות ההתקדמות. בוקר אחד עם מספר מבאס על המשקל לא קובע כלום. מסתכלים על השבוע כולו ומחליטים מה הלאה.</p></div>
       </li>
       <li>
         <span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span>
-        <div><h3>ליווי בווטסאפ</h3><p>מענה לשאלות והתאמות שוטפות לפי נתוני הצ'ק־אין, לא לפי תחושת בטן.</p></div>
+        <div><h3>ליווי אישי צמוד, גם באמצע השבוע</h3><p>נתקעת בתרגיל, השבוע התהפך או שהייתה נפילה? כותבים לי בווטסאפ, אני עונה, ומתאימים את התוכנית למה שקורה באמת. לא מחכים ליום ראשון הבא.</p></div>
       </li>
     </ul>
 
@@ -315,7 +330,7 @@ footer p+p{margin-top:6px}
         <div><dt>מאמץ</dt><dd><bdi dir="ltr">RIR 2</bdi></dd></div>
         <div><dt>מנוחה</dt><dd>3 דקות</dd></div>
       </dl>
-      <p class="note">דוגמה להמחשה בלבד. RIR 2 אומר לסיים את הסט כשנשארו בערך שתי חזרות ברזרבה.</p>
+      <p class="note">דוגמה להמחשה בלבד. RIR 2 אומר שעוצרים כשמרגישים שנשארו עוד בערך שתי חזרות.</p>
     </div>
   </div>
 </section>
@@ -324,9 +339,9 @@ footer p+p{margin-top:6px}
   <div class="wrap">
     <h2>איך זה עובד</h2>
     <ol class="steps">
-      <li><span class="n" aria-hidden="true">1</span><h3>שיחת היכרות</h3><p>20 דקות, חינם. מדברים על המטרה, השגרה ומה ניסית עד היום, ובודקים אם יש התאמה.</p></li>
-      <li><span class="n" aria-hidden="true">2</span><h3>תוכנית אישית</h3><p>אחרי שאלון הפתיחה בונים אימונים, תפריט ויעדי פעילות לפי הזמן והציוד שלך.</p></li>
-      <li><span class="n" aria-hidden="true">3</span><h3>צ'ק־אין שבועי והתאמות</h3><p>פעם בשבוע עוברים על הנתונים ומחליטים מה נשאר ומה משתנה.</p></li>
+      <li><span class="n" aria-hidden="true">1</span><h3>מדברים</h3><p>שיחת היכרות של 20 דקות, חינם. מספרים לי מה מפריע, מה כבר ניסית ואיך נראה השבוע שלך, ורואים אם מתאים לנו לעבוד יחד.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>בונים תוכנית שלך</h3><p>אחרי שאלון הפתיחה אני בונה לך אימונים, תפריט ויעדי פעילות שמתאימים לחיים שיש לך עכשיו.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>ממשיכים יחד</h3><p>מדברים בווטסאפ, ופעם בשבוע עושים צ'ק־אין מסודר. מה שעובד נשאר, ומה שלא עובד משתנה.</p></li>
     </ol>
   </div>
 </section>
@@ -335,9 +350,9 @@ footer p+p{margin-top:6px}
   <div class="wrap price-grid">
     <p class="amount">350 ₪ <small>לחודש</small></p>
     <div>
-      <h2>5 מקומות במחזור הראשון</h2>
-      <p style="margin-top:14px">זה מחיר ההתחלה של המחזור הראשון, והוא כולל את כל מה שמופיע בדף: אימונים, תזונה, צ'ק־אין שבועי וליווי בווטסאפ.</p>
-      <p>מתחילים בשיחת היכרות, ורק אחריה מחליטים.</p>
+      <h2>ליווי אישי צמוד, הכול כלול</h2>
+      <p style="margin-top:14px">אימונים, תפריט, צ'ק־אין שבועי וליווי בווטסאפ. כל מה שקראת עליו כאן נמצא בתוך המחיר.</p>
+      <p>קודם מדברים. אחר כך אפשר לחשוב על זה בשקט ולהחליט.</p>
       <a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>לשיחת היכרות חינם</a>
     </div>
   </div>
@@ -345,11 +360,12 @@ footer p+p{margin-top:6px}
 
 <section class="paper" id="faq">
   <div class="wrap">
-    <h2>שאלות נפוצות</h2>
+    <h2>מה שאולי עובר לך בראש</h2>
     <div class="faq">
-      <details open><summary>כמה זמן זה דורש ביום?</summary><p>זה תלוי במספר האימונים ובאורך שלהם, ואת זה קובעים לפי הזמן שיש לך. מעבר לאימונים יש תיעוד קצר של משקל ואוכל, יעד צעדים וצ'ק־אין פעם בשבוע. בשיחת ההיכרות נבדוק מה ריאלי בשבוע שלך.</p></details>
-      <details><summary>צריך חדר כושר?</summary><p>לא בהכרח. התוכנית נבנית לפי הציוד שזמין לך. בשיחה נעבור על מה שיש, ואגיד לך בכנות אם זה מספיק למטרה שלך.</p></details>
-      <details><summary>מה אם אני חייל עם שגרה לא קבועה?</summary><p>מתכננים מראש גם לשבועות כאלה: אילו אימונים הכי חשובים כשאין זמן, ואיך לבחור אוכל כשהתפריט לא בשליטתך. אם השבוע השתנה, מעדכנים אותי ומתאימים.</p></details>
+      <details open><summary>כמה זמן זה דורש ביום?</summary><p>זה תלוי בכמה אימונים נכנסים לשבוע שלך, ואת זה קובעים יחד. חוץ מהאימונים יש תיעוד קצר של משקל ואוכל, יעד צעדים וצ'ק־אין פעם בשבוע. עדיף תוכנית צנועה שאפשר להתמיד בה מתוכנית מושלמת שנזנחת.</p></details>
+      <details><summary>צריך חדר כושר?</summary><p>לא בהכרח. בונים לפי הציוד שיש לך. בשיחה נעבור על זה, ואגיד לך בכנות אם זה מספיק למטרה שלך.</p></details>
+      <details><summary>מה אם אני חייל עם שגרה לא קבועה?</summary><p>מתכננים לפי זה מראש: איזה אימון הכי חשוב כשאין זמן, ומה לבחור כשאוכלים מה שיש. השבוע התהפך? כותבים לי ומתאימים.</p></details>
+      <details><summary>ומה אם גם הפעם אפסיק באמצע?</summary><p>אני לא יכול להבטיח שזה לא יקרה. אני כן יכול להגיד שלא צריך להיעלם אחרי שבוע רע. כותבים לי, מבינים מה היה קשה מדי, ומשנים את התוכנית כדי שיהיה אפשר להמשיך.</p></details>
       <details><summary>איך משלמים?</summary><p>המחיר הוא 350 ₪ לחודש. את אמצעי התשלום נסגור בינינו אחרי שיחת ההיכרות, ורק אם החלטת להתחיל. השיחה עצמה חינם.</p></details>
       <details><summary>אפשר להפסיק?</summary><p>שיחת ההיכרות לא מחייבת אותך לכלום. על תנאי ההפסקה של הליווי עצמו נעבור בשיחה, כדי שהכול יהיה ברור לפני שמשלמים.</p></details>
     </div>
@@ -358,8 +374,8 @@ footer p+p{margin-top:6px}
 
 <section class="final" id="contact">
   <div class="wrap">
-    <h2>מתחילים בשיחה של 20 דקות</h2>
-    <p class="lead">מספרים לי איפה אתם היום ולאן רוצים להגיע. אם הליווי לא מתאים, אגיד את זה.</p>
+    <h2>לא צריך לחכות ליום ראשון</h2>
+    <p class="lead">שולחים הודעה וקובעים שיחה של 20 דקות. אפשר להגיע גם בלי ביטחון שהפעם זה יצליח. ואם אחשוב שהליווי לא מתאים לך, אגיד לך.</p>
     <a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>לשיחת היכרות חינם</a>
     <p class="note">הכפתור פותח ווטסאפ עם הודעה מוכנה. נשאר רק לשלוח.</p>
   </div>
@@ -370,7 +386,7 @@ footer p+p{margin-top:6px}
 <footer>
   <div class="wrap">
     <p>אוצר מלכוב, ליווי כושר ותזונה אונליין</p>
-    <p>התמונות והסרטונים בדף הם של אוצר. תוצאות משתנות מאדם לאדם. המידע כאן אינו ייעוץ רפואי.</p>
+    <p>התמונות בדף הן של אוצר. תוצאות משתנות מאדם לאדם. המידע כאן אינו ייעוץ רפואי.</p>
   </div>
 </footer>
 
@@ -397,27 +413,6 @@ footer p+p{margin-top:6px}
     }
   });
   if (!number) console.warn("WHATSAPP_NUMBER ריק: יש להגדיר אותו בראש index.html");
-
-  // סרטונים: יחס אמיתי לפי הקובץ, וקישור חלופי אם הדפדפן לא תומך בקידוד
-  document.querySelectorAll(".videos video").forEach(function (v) {
-    function fit() {
-      if (v.videoWidth) v.style.aspectRatio = v.videoWidth + "/" + v.videoHeight;
-    }
-    function fail() {
-      var link = document.createElement("a");
-      link.className = "vfail";
-      link.href = v.getAttribute("src").split("#")[0];
-      link.textContent = "הדפדפן לא הצליח לנגן את הסרטון. אפשר לפתוח את הקובץ ישירות.";
-      v.replaceWith(link);
-    }
-    if (v.error) { fail(); return; }
-    fit();
-    v.addEventListener("loadedmetadata", fit);
-    v.addEventListener("error", fail);
-    v.addEventListener("play", function () {
-      document.querySelectorAll(".videos video").forEach(function (o) { if (o !== v) o.pause(); });
-    });
-  });
 })();
 </script>
 </body>
