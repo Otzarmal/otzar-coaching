@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<script>
+  /* ============================================================
+     מספר הווטסאפ של אוצר - המקום היחיד שצריך לעדכן.
+     פורמט בינלאומי, ספרות בלבד, בלי + ובלי 0 מוביל.
+     לדוגמה: 05X-XXXXXXX נכתב 9725XXXXXXXX
+     ============================================================ */
+  const WHATSAPP_NUMBER = "972538225334";
+
+  const WHATSAPP_MESSAGE = "היי אוצר, ראיתי את הדף על הליווי, אשמח לשיחת היכרות";
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אוצר מלכוב | ליווי כושר ותזונה אונליין</title>
+<meta name="description" content="ליווי אישי אונליין בכושר ותזונה עם אוצר מלכוב. תוכנית אימונים, תפריט גמיש וצ'ק־אין שבועי. 350 ₪ לחודש, 5 מקומות במחזור הראשון. מתחילים בשיחת היכרות חינם.">
+<meta name="theme-color" content="#101312">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="אוצר מלכוב | ליווי כושר ותזונה אונליין">
+<meta property="og:description" content="עברתי את השינוי בעצמי, ועכשיו אני מלווה אחרים. 350 ₪ לחודש, 5 מקומות במחזור הראשון. שיחת היכרות של 20 דקות, חינם.">
+<!-- אחרי ההעלאה לאוויר: להחליף לכתובת מלאה (https://...), אחרת התמונה לא תופיע בשיתוף בווטסאפ -->
+<meta property="og:image" content="assets/before-beach.jpg">
+<meta property="og:image:alt" content="אוצר מלכוב בחוף, לפני השינוי">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101312'/%3E%3Cpath d='M7 16h18M10 10v12M22 10v12' stroke='%23ff7a3d' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#101312; --bg-2:#181c1a; --line:#2e3531;
+  --text:#f3f1eb; --muted:#b4bbb5; --accent:#ff7a3d; --on-accent:#1b0d05;
+  --paper:#f1eee6; --ink:#171a18; --ink-2:#4b524d; --paper-line:#d3cec1; --accent-ink:#a83c0a;
+  --pad:clamp(20px,5vw,48px); --max:1120px; --r:14px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.7 "Heebo","Assistant","Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(2.45rem,10.5vw,4.5rem);line-height:1.04;font-weight:900}
+h2{font-size:clamp(1.85rem,6.5vw,2.9rem)}
+h3{font-size:1.18rem;line-height:1.35}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.paper :focus-visible{outline-color:var(--accent-ink)}
+[id]{scroll-margin-top:20px}
+.skip{position:absolute;top:-80px;right:12px;z-index:60;background:#fff;color:#111;padding:10px 16px;border-radius:8px}
+.skip:focus{top:12px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+section{padding-block:clamp(60px,11vw,112px)}
+.paper{background:var(--paper);color:var(--ink)}
+.lead{color:var(--muted);font-size:1.1rem;max-width:36em;margin-top:14px}
+.paper .lead{color:var(--ink-2)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 26px;border-radius:var(--r);background:var(--accent);color:var(--on-accent);font-weight:800;font-size:1.1rem;line-height:1.25;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{background:#ff9160}
+.btn:active{transform:scale(.98)}
+.btn svg{width:24px;height:24px;flex:none}
+.note{color:var(--muted);font-size:.98rem;margin-top:12px}
+
+/* hero */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.brand{font-weight:800;font-size:1.1rem}
+.top a{color:var(--muted);font-size:1rem;padding:10px 0;text-underline-offset:5px}
+.top a:hover{color:var(--text)}
+.hero{padding-block:18px 60px}
+.hero-grid{display:grid;gap:36px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin-block:18px 26px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:28px;border-block:1px solid var(--line)}
+.facts div{padding:14px 12px}
+.facts div:first-child{padding-inline-start:0}
+.facts div+div{border-inline-start:1px solid var(--line)}
+.facts dt{color:var(--muted);font-size:.92rem;line-height:1.35}
+.facts dd{font-weight:800;font-size:1.25rem;line-height:1.35}
+
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shot{position:relative;overflow:hidden;border-radius:var(--r);aspect-ratio:3/5;background:var(--bg-2)}
+.shot img{position:absolute;max-width:none;height:auto}
+/* חיתוך ב־CSS בלבד, קבצי המקור לא שונו */
+.shot .before{width:215%;left:-64%;bottom:-16.8%}
+.shot .after{width:195%;left:-55%;top:-34.6%}
+.shot figcaption{position:absolute;bottom:10px;right:10px;background:var(--bg);color:var(--text);font-weight:700;font-size:1rem;line-height:1;padding:9px 13px;border-radius:8px}
+.shot.is-after figcaption{background:var(--accent);color:var(--on-accent)}
+
+/* story */
+.story{display:grid;gap:40px}
+.story-text p{margin-top:18px;max-width:36em}
+.story-text .big{font-size:1.28rem;line-height:1.55;font-weight:600}
+.creds{margin-top:28px;border-top:1px solid var(--paper-line)}
+.creds li{padding:14px 0;border-bottom:1px solid var(--paper-line)}
+.videos-head{margin-top:56px}
+.videos{display:flex;gap:12px;margin-top:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.videos li{flex:0 0 min(70%,300px);scroll-snap-align:start}
+.videos video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#0b0d0c;border-radius:var(--r)}
+.vfail{display:grid;place-items:center;aspect-ratio:9/16;padding:22px;text-align:center;border-radius:var(--r);background:#dfdace;color:var(--ink)}
+
+/* fit */
+.fit{display:grid;gap:36px;margin-top:36px}
+.fit h3{font-size:1.35rem;padding-bottom:14px;border-bottom:3px solid var(--accent)}
+.fit .no h3{border-color:#68716b}
+.fit li{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.fit svg{width:22px;height:22px;flex:none;margin-top:4px;color:var(--accent)}
+.fit .no svg{color:var(--muted)}
+
+/* includes */
+.inc{margin-top:36px;border-top:1px solid var(--paper-line)}
+.inc>li{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:24px 0;border-bottom:1px solid var(--paper-line)}
+.inc .ic{width:44px;height:44px;border-radius:11px;background:var(--ink);color:var(--accent);display:grid;place-items:center}
+.inc .ic svg{width:24px;height:24px}
+.inc p{color:var(--ink-2);margin-top:5px}
+.sample{margin-top:44px;background:var(--ink);color:var(--text);border-radius:var(--r);padding:24px 20px}
+.sample dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:18px}
+.sample dt{color:var(--muted);font-size:.95rem}
+.sample dd{font-weight:800;font-size:1.25rem;line-height:1.35}
+.sample .note{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* steps */
+.steps{display:grid;margin-top:36px}
+.steps li{position:relative;padding:0 62px 36px 0}
+.steps li:last-child{padding-bottom:0}
+.steps li:not(:last-child)::before{content:"";position:absolute;right:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+.steps .n{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--accent);color:var(--accent);font-weight:800;font-size:1.2rem;line-height:1}
+.steps h3{font-size:1.3rem;padding-top:8px}
+.steps p{color:var(--muted);margin-top:6px;max-width:32em}
+
+/* price */
+.price{background:var(--accent);color:var(--on-accent)}
+.price-grid{display:grid;gap:28px}
+.amount{font-weight:900;font-size:clamp(4.6rem,23vw,9rem);line-height:.95;white-space:nowrap}
+.amount small{font-size:.24em;font-weight:700}
+.price p{max-width:32em}
+.price p+p{margin-top:12px}
+.price .btn{background:var(--bg);color:var(--text);margin-top:24px}
+.price .btn:hover{background:#2a302d}
+.price :focus-visible{outline-color:var(--bg)}
+
+/* faq */
+.faq{margin-top:28px;border-top:1px solid var(--paper-line);max-width:800px}
+.faq details{border-bottom:1px solid var(--paper-line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;min-height:60px;font-weight:700;font-size:1.13rem;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;border:solid var(--accent-ink);border-width:0 3px 3px 0;transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+.faq details p{color:var(--ink-2);padding:0 0 22px;max-width:40em}
+
+.final .btn{margin-top:28px}
+footer{border-top:1px solid var(--line);padding-block:26px 110px;color:var(--muted);font-size:.95rem}
+footer p+p{margin-top:6px}
+
+.float{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#07290f;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:transform .2s}
+.float:hover{transform:scale(1.06)}
+.float svg{width:32px;height:32px}
+.toast{position:fixed;inset-inline:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:50;max-width:420px;margin-inline:auto;background:#fff;color:#171a18;padding:14px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center;font-weight:600}
+.toast:empty{display:none}
+
+@media (max-width:519px){.hero .btn,.price .btn,.final .btn{width:100%}}
+@media (min-width:760px){
+  .fit{grid-template-columns:1fr 1fr;gap:56px}
+  .inc{display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+  .sample{padding:32px}
+  .sample dl{grid-template-columns:repeat(5,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr);gap:32px}
+  .steps li{padding:62px 0 0}
+  .steps li:not(:last-child)::before{right:56px;left:-20px;top:21px;bottom:auto;width:auto;height:2px}
+  .price-grid{grid-template-columns:auto 1fr;gap:64px;align-items:center}
+  .videos li{flex:1 1 0;max-width:300px}
+}
+@media (min-width:900px){
+  .hero{padding-block:36px 96px}
+  .hero-grid{grid-template-columns:1.08fr 1fr;gap:56px;align-items:center}
+  .story{grid-template-columns:1.2fr .8fr;gap:72px;align-items:end}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.200s.9 2.500 1.100 2.700c.1.2 1.800 2.800 4.400 3.900 1.600.7 2.300.7 3.100.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="m4 12.500 5 5L20 6.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="wrap top">
+  <span class="brand">אוצר מלכוב</span>
+  <a href="#price">מחיר ומקומות</a>
+</header>
+
+<main id="main">
+
+<div class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <h1>עברתי את השינוי בעצמי. <em>עכשיו אני מלווה אחרים.</em></h1>
+      <p class="lead">אני אוצר, ואני מציע ליווי אישי אונליין בכושר ובתזונה, שבנוי סביב שגרה עמוסה ומתעדכן לפי הנתונים שלך.</p>
+      <a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>לשיחת היכרות חינם</a>
+      <p class="note">20 דקות, בלי התחייבות.</p>
+      <dl class="facts">
+        <div><dt>מחיר</dt><dd>350 ₪ לחודש</dd></div>
+        <div><dt>מחזור ראשון</dt><dd>5 מקומות</dd></div>
+        <div><dt>איפה</dt><dd>אונליין</dd></div>
+      </dl>
+    </div>
+    <div class="pair">
+      <figure class="shot">
+        <img class="before" src="assets/before-beach.jpg" width="1066" height="1600" alt="אוצר בחוף הים עם מטקה ביד, לפני השינוי">
+        <figcaption>לפני</figcaption>
+      </figure>
+      <figure class="shot is-after">
+        <img class="after" src="assets/after-mirror.jpg" width="1143" height="1524" alt="אוצר מצטלם מול מראה, אחרי השינוי, בגוף חטוב יותר">
+        <figcaption>אחרי</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<section class="paper" id="story">
+  <div class="wrap">
+    <div class="story">
+      <div class="story-text">
+        <h2>הסיפור שלי</h2>
+        <p class="big">שני הצילומים למעלה הם שלי. הייתי בעודף משקל, והיום אימונים ותזונה הם חלק קבוע מהחיים שלי.</p>
+        <p>מה שעובד בשבילי הוא להבין את המנגנון ולעקוב אחרי המספרים: קלוריות, חלבון, פחמימות ושומנים. כשיש נתונים, אפשר לראות מה קורה ולהחליט מה לשנות.</p>
+        <p>הליווי מבוסס על מערכת שעברתי בעצמי כמתאמן, כך שאני מכיר אותה מהצד שלך.</p>
+      </div>
+      <ul class="creds">
+        <li>משלים הכשרת מדריך כושר במכון וינגייט</li>
+        <li>ניסיון באימון פאדל</li>
+        <li>עוקב בעצמי אחרי קלוריות ומאקרו</li>
+      </ul>
+    </div>
+    <h3 class="videos-head">ככה זה נראה היום, בווידאו</h3>
+    <ul class="videos" tabindex="0" aria-label="סרטונים של אוצר אחרי השינוי">
+      <li><video controls muted playsinline preload="metadata" src="assets/after-video-1.mp4#t=0.1" aria-label="סרטון ראשון של אוצר אחרי השינוי"></video></li>
+      <li><video controls muted playsinline preload="metadata" src="assets/after-video-2.mp4#t=0.1" aria-label="סרטון שני של אוצר אחרי השינוי"></video></li>
+      <li><video controls muted playsinline preload="metadata" src="assets/after-video-3.mp4#t=0.1" aria-label="סרטון שלישי של אוצר אחרי השינוי"></video></li>
+    </ul>
+  </div>
+</section>
+
+<section id="fit">
+  <div class="wrap">
+    <h2>למי זה מתאים, ולמי פחות</h2>
+    <div class="fit">
+      <div>
+        <h3>מתאים לך אם</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>המטרה שלך היא לרדת במשקל, להתחזק, או גם וגם.</span></li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>יש לך שגרה עמוסה, בצבא או בלימודים, וצריך תוכנית שמתחשבת בה.</span></li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>חשוב לך להבין למה עושים כל דבר, ולא רק לקבל הוראות.</span></li>
+          <li><svg aria-hidden="true"><use href="#ok"/></svg><span>מקובל עליך לתעד אימונים, משקל ואוכל, ולדווח בכנות פעם בשבוע.</span></li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>פחות מתאים אם</h3>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#x"/></svg><span>חשובה לך הבטחה לתוצאה עד תאריך מסוים. אני לא נותן כזאת.</span></li>
+          <li><svg aria-hidden="true"><use href="#x"/></svg><span>בא לך קובץ תוכנית בלבד, בלי מעקב ובלי צ'ק־אין.</span></li>
+          <li><svg aria-hidden="true"><use href="#x"/></svg><span>נוח לך יותר עם מאמן שעומד לידך בכל אימון.</span></li>
+          <li><svg aria-hidden="true"><use href="#x"/></svg><span>יש לך פציעה או מצב רפואי שדורשים טיפול. במקרה כזה מתחילים אצל רופא.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="includes">
+  <div class="wrap">
+    <h2>מה מקבלים</h2>
+    <p class="lead">שבעה חלקים שעובדים יחד: מתכננים, מודדים ומתאימים.</p>
+    <ul class="inc">
+      <li>
+        <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 2.500h6v3H9zM9 11h6M9 15h4"/></svg></span>
+        <div><h3>שאלון פתיחה ותיאום ציפיות</h3><p>מטרות, רקע, מגבלות ותמונות מצב נוכחי. במידת הצורך, גם מבדק תנועתי.</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6v12M17 6v12M3.500 9v6M20.500 9v6M7 12h10"/></svg></span>
+        <div><h3>בלוק אימונים אישי של 12 שבועות</h3><p>חלוקה שבועית לפי הזמן והציוד שלך. לכל תרגיל יש סטים, טווח חזרות, רמת מאמץ, זמן מנוחה, סרטון הדגמה ודגשי ביצוע.</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 15l4-4 3 2 5-6"/></svg></span>
+        <div><h3>מעקב התקדמות באימונים</h3><p>רישום משקל וחזרות בכל אימון, ומעקב אחרי ההתקדמות לאורך הבלוק.</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a2.500 2.500 0 0 0 5 0V3M8.500 3v18M17 21v-7M17 14c-2 0-3-2-3-5.500S15.500 3 17 3z"/></svg></span>
+        <div><h3>תפריט תזונה גמיש</h3><p>ארוחות ממנות חלבון, פחמימה ושומן עם אפשרויות בחירה. יעדי קלוריות ומאקרו, עם הבדל בין יום אימון ליום מנוחה.</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.800"/><path d="m13 9-3 5 4 2v5M10 14l-3 6M13 9l-4 .5L7 13M13 9l2.500 3H19"/></svg></span>
+        <div><h3>יעדי פעילות יומית</h3><p>יעד צעדים יומי, ואירובי עם זמן ועצימות מוגדרים.</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="16" rx="2"/><path d="M3.500 10h17M8 2.500V6M16 2.500V6M9 15.500l2 2 4-4"/></svg></span>
+        <div><h3>צ'ק־אין שבועי מקיף</h3><p>משקל וממוצע שבועי, תזונה, רעב וחשקים, עיכול, פעילות, ביצועים, מוטיבציה, שינה והתאוששות. מוסיפים תמונות התקדמות, ניצחונות מהשבוע ופוקוס לשבוע הבא.</p></div>
+      </li>
+      <li>
+        <span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span>
+        <div><h3>ליווי בווטסאפ</h3><p>מענה לשאלות והתאמות שוטפות לפי נתוני הצ'ק־אין, לא לפי תחושת בטן.</p></div>
+      </li>
+    </ul>
+
+    <div class="sample">
+      <h3>ככה נראה תרגיל אחד בתוכנית</h3>
+      <dl>
+        <div><dt>תרגיל</dt><dd>לחיצת חזה</dd></div>
+        <div><dt>סטים</dt><dd>3</dd></div>
+        <div><dt>חזרות</dt><dd><bdi dir="ltr">6–8</bdi></dd></div>
+        <div><dt>מאמץ</dt><dd><bdi dir="ltr">RIR 2</bdi></dd></div>
+        <div><dt>מנוחה</dt><dd>3 דקות</dd></div>
+      </dl>
+      <p class="note">דוגמה להמחשה בלבד. RIR 2 אומר לסיים את הסט כשנשארו בערך שתי חזרות ברזרבה.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>איך זה עובד</h2>
+    <ol class="steps">
+      <li><span class="n" aria-hidden="true">1</span><h3>שיחת היכרות</h3><p>20 דקות, חינם. מדברים על המטרה, השגרה ומה ניסית עד היום, ובודקים אם יש התאמה.</p></li>
+      <li><span class="n" aria-hidden="true">2</span><h3>תוכנית אישית</h3><p>אחרי שאלון הפתיחה בונים אימונים, תפריט ויעדי פעילות לפי הזמן והציוד שלך.</p></li>
+      <li><span class="n" aria-hidden="true">3</span><h3>צ'ק־אין שבועי והתאמות</h3><p>פעם בשבוע עוברים על הנתונים ומחליטים מה נשאר ומה משתנה.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap price-grid">
+    <p class="amount">350 ₪ <small>לחודש</small></p>
+    <div>
+      <h2>5 מקומות במחזור הראשון</h2>
+      <p style="margin-top:14px">זה מחיר ההתחלה של המחזור הראשון, והוא כולל את כל מה שמופיע בדף: אימונים, תזונה, צ'ק־אין שבועי וליווי בווטסאפ.</p>
+      <p>מתחילים בשיחת היכרות, ורק אחריה מחליטים.</p>
+      <a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>לשיחת היכרות חינם</a>
+    </div>
+  </div>
+</section>
+
+<section class="paper" id="faq">
+  <div class="wrap">
+    <h2>שאלות נפוצות</h2>
+    <div class="faq">
+      <details open><summary>כמה זמן זה דורש ביום?</summary><p>זה תלוי במספר האימונים ובאורך שלהם, ואת זה קובעים לפי הזמן שיש לך. מעבר לאימונים יש תיעוד קצר של משקל ואוכל, יעד צעדים וצ'ק־אין פעם בשבוע. בשיחת ההיכרות נבדוק מה ריאלי בשבוע שלך.</p></details>
+      <details><summary>צריך חדר כושר?</summary><p>לא בהכרח. התוכנית נבנית לפי הציוד שזמין לך. בשיחה נעבור על מה שיש, ואגיד לך בכנות אם זה מספיק למטרה שלך.</p></details>
+      <details><summary>מה אם אני חייל עם שגרה לא קבועה?</summary><p>מתכננים מראש גם לשבועות כאלה: אילו אימונים הכי חשובים כשאין זמן, ואיך לבחור אוכל כשהתפריט לא בשליטתך. אם השבוע השתנה, מעדכנים אותי ומתאימים.</p></details>
+      <details><summary>איך משלמים?</summary><p>המחיר הוא 350 ₪ לחודש. את אמצעי התשלום נסגור בינינו אחרי שיחת ההיכרות, ורק אם החלטת להתחיל. השיחה עצמה חינם.</p></details>
+      <details><summary>אפשר להפסיק?</summary><p>שיחת ההיכרות לא מחייבת אותך לכלום. על תנאי ההפסקה של הליווי עצמו נעבור בשיחה, כדי שהכול יהיה ברור לפני שמשלמים.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="wrap">
+    <h2>מתחילים בשיחה של 20 דקות</h2>
+    <p class="lead">מספרים לי איפה אתם היום ולאן רוצים להגיע. אם הליווי לא מתאים, אגיד את זה.</p>
+    <a class="btn" data-wa href="#contact"><svg aria-hidden="true"><use href="#wa"/></svg>לשיחת היכרות חינם</a>
+    <p class="note">הכפתור פותח ווטסאפ עם הודעה מוכנה. נשאר רק לשלוח.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>אוצר מלכוב, ליווי כושר ותזונה אונליין</p>
+    <p>התמונות והסרטונים בדף הם של אוצר. תוצאות משתנות מאדם לאדם. המידע כאן אינו ייעוץ רפואי.</p>
+  </div>
+</footer>
+
+<a class="float" data-wa href="#contact" aria-label="לשיחת היכרות חינם בווטסאפ"><svg aria-hidden="true"><use href="#wa"/></svg></a>
+<div class="toast" role="status" id="toast"></div>
+
+<script>
+(function () {
+  // כל כפתורי הווטסאפ נבנים מ־WHATSAPP_NUMBER שבראש הקובץ
+  var number = WHATSAPP_NUMBER.replace(/\D/g, "");
+  var toast = document.getElementById("toast"), timer;
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    if (number) {
+      a.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(WHATSAPP_MESSAGE);
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        toast.textContent = "מספר הווטסאפ עוד לא הוגדר בדף.";
+        clearTimeout(timer);
+        timer = setTimeout(function () { toast.textContent = ""; }, 4000);
+      });
+    }
+  });
+  if (!number) console.warn("WHATSAPP_NUMBER ריק: יש להגדיר אותו בראש index.html");
+
+  // סרטונים: יחס אמיתי לפי הקובץ, וקישור חלופי אם הדפדפן לא תומך בקידוד
+  document.querySelectorAll(".videos video").forEach(function (v) {
+    function fit() {
+      if (v.videoWidth) v.style.aspectRatio = v.videoWidth + "/" + v.videoHeight;
+    }
+    function fail() {
+      var link = document.createElement("a");
+      link.className = "vfail";
+      link.href = v.getAttribute("src").split("#")[0];
+      link.textContent = "הדפדפן לא הצליח לנגן את הסרטון. אפשר לפתוח את הקובץ ישירות.";
+      v.replaceWith(link);
+    }
+    if (v.error) { fail(); return; }
+    fit();
+    v.addEventListener("loadedmetadata", fit);
+    v.addEventListener("error", fail);
+    v.addEventListener("play", function () {
+      document.querySelectorAll(".videos video").forEach(function (o) { if (o !== v) o.pause(); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
